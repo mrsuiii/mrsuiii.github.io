@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Emery Fathan Zwageri | Software &amp; AI Engineer</title>
-  <meta name="description" content="Emery Fathan Zwageri, software and AI engineer from ITB. Graph RAG, LLM agents, document extraction, and reinforcement learning projects.">
+  <meta name="description" content="Emery Fathan Zwageri, software and AI engineer from ITB. Agentic RAG, Graph RAG, LLM agents, document extraction, and reinforcement learning projects.">
   <meta property="og:title" content="Emery Fathan Zwageri | Software &amp; AI Engineer">
-  <meta property="og:description" content="AI agents, Graph RAG, document extraction, and machine learning projects.">
+  <meta property="og:description" content="AI agents, agentic RAG, Graph RAG, document extraction, and machine learning projects.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
@@ -55,7 +55,7 @@
     <section class="hero wrap">
       <p class="eyebrow">Software &amp; AI Engineer · ML &amp; Data · Bandung, Indonesia</p>
       <h1>Emery Fathan Zwageri</h1>
-      <p class="lede">I build AI systems that hold up on real data: tool-using agents, Graph RAG, and document extraction pipelines, backed by tests and careful evaluation. Informatics Engineering graduate from Institut Teknologi Bandung.</p>
+      <p class="lede">I build AI systems that hold up on real data: tool-using agents, agentic and Graph RAG, and document extraction pipelines, backed by tests and careful evaluation. Informatics Engineering graduate from Institut Teknologi Bandung.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#work">View projects</a>
         <a class="btn btn-ghost" href="mailto:emeryzwageri@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</a>
@@ -117,9 +117,11 @@
             <a class="ext" href="https://github.com/mrsuiii/sellerops-agent" target="_blank" rel="noopener" aria-label="SellerOps Agent on GitHub"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
           <h3>SellerOps Agent</h3>
-          <p class="metric"><strong>pass@1 0.91</strong> (pass^3 0.73) on the caption workflow with Claude Haiku 5.5; LLM judge not yet calibrated against human labels</p>
-          <p>A custom LangGraph seller agent with retries, fallback models, turn budgets, and human-in-the-loop approval via interrupt() on SQLite checkpoints. Caption changes are proposed, approved, and applied atomically with stale-proposal detection, versioned revert, and an append-only audit log, and a read-only chat answers sales, stock, and review questions. Evaluated on 19 multi-turn tasks over a synthetic 90-day sales simulator, and shipped as a full-stack demo store (FastAPI, React + TypeScript, BM25 recommender) in Docker with 319 pytest plus 13 Playwright and web tests.</p>
-          <ul class="tags"><li>LangGraph</li><li>Claude API</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>Docker</li></ul>
+          <p class="metric"><strong>pass@1 0.91</strong> on the caption workflow with Claude Haiku 5.5 (k=3), plus an agentic RAG buyer FAQ agent on hybrid retrieval</p>
+          <p>A custom LangGraph seller agent (model ⇄ tools) with retries, fallback models, turn budgets, context summarization, and human-in-the-loop approval via interrupt() on SQLite checkpoints. Caption changes go through propose, approve, reject, or cancel with atomic apply, stale-proposal detection, versioned revert, and an append-only audit log. The agent asks the seller for missing product facts and stores them as product memory, and a read-only seller chat answers sales, stock, and review questions.</p>
+          <p><strong>Agentic RAG:</strong> a buyer FAQ agent retrieves over a 12-document help corpus with BM25, dense semantic search (NVIDIA nemotron-3.5-embed-1b), and a hybrid fused with Reciprocal Rank Fusion. It cites its sources, rejects citations to unknown documents, and searches again with different keywords before refusing. Evaluated with recall@k, MRR, and refusal and hallucination rates, next to 19 multi-turn seller tasks on a synthetic 90-day sales simulator (pass@k, pass^k), with a frozen test split kept apart from the dev split.</p>
+          <p>Shipped as "Kala Studio", a full-stack demo store (FastAPI, React + TypeScript + Vite, BM25 recommender) in Docker with Fly.io config, health checks, per-visitor and daily LLM budgets, 342 pytest tests, and 13 web unit and Playwright tests.</p>
+          <ul class="tags"><li>LangGraph</li><li>Claude API</li><li>Agentic RAG</li><li>BM25 + dense</li><li>FastAPI</li><li>React</li><li>Docker</li></ul>
         </article>
 
         <article class="card reveal" data-cat="ml">
@@ -278,7 +280,7 @@
         <h2 id="skills-title">What I work with</h2>
       </div>
       <dl class="skills reveal">
-        <div><dt>AI agents &amp; LLMs</dt><dd>Tool calling, MCP, RAG, Graph RAG, LangChain, Hugging Face Transformers, LoRA, Gemini, Ollama</dd></div>
+        <div><dt>AI agents &amp; LLMs</dt><dd>Tool calling, MCP, RAG, agentic RAG, hybrid retrieval (BM25 + dense, RRF), Graph RAG, LangChain, Hugging Face Transformers, LoRA, Gemini, Ollama</dd></div>
         <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, XGBoost, CatBoost, Optuna, SHAP, Stable Baselines</dd></div>
         <div><dt>Data &amp; backend</dt><dd>FastAPI, PostgreSQL, MySQL, BigQuery, Neo4j, Redis, Kafka, Airflow</dd></div>
         <div><dt>MLOps</dt><dd>Docker, GitHub Actions, MLflow, Evidently, Great Expectations, Prometheus, Grafana</dd></div>
